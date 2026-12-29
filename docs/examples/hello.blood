@@ -1,0 +1,10 @@
+namespace playground
+
+pub fn greet(name: str) -> str {
+    "Hello, $name!"
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${greet("Blood")}\n")?
+    std.sys.Stdio.write_out("Try Blood in your browser.\n")?
+}

@@ -1,0 +1,25 @@
+namespace playground
+
+pub fn find_index(xs: Vec<str>, target: str) -> Option<u64> {
+    for i in 0..xs.len() {
+        if xs[i] == target { return .Some(i) }
+    }
+    .None
+}
+
+pub fn describe(o: Option<u64>) -> str {
+    match o {
+        .Some(i) => "found at index $i",
+        .None => "not found",
+    }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let fruits: Vec<str> = ["apple", "mango", "papaya", "banana"]
+    std.sys.Stdio.write_out("mango: ${describe(find_index(fruits, "mango"))}\n")?
+    std.sys.Stdio.write_out("kiwi: ${describe(find_index(fruits, "kiwi"))}\n")?
+
+    // ?? supplies a default when the Option is .None
+    let idx = find_index(fruits, "kiwi") ?? 99
+    std.sys.Stdio.write_out("kiwi index or default: $idx\n")?
+}

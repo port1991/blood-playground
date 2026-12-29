@@ -1,0 +1,26 @@
+namespace playground
+
+pub fn sum_to(n: u64) -> u64 {
+    loop (i: u64 = 1, acc: u64 = 0) {
+        if i > n { break acc }
+        continue(i + 1, acc + i)
+    }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    // A for loop over a range
+    for i in 1..=5 {
+        std.sys.Stdio.write_out("$i squared is ${i * i}\n")?
+    }
+
+    // A while loop
+    let n: u64 = 3
+    while n > 0 {
+        std.sys.Stdio.write_out("countdown $n\n")?
+        n -= 1
+    }
+    std.sys.Stdio.write_out("liftoff!\n")?
+
+    // A loop with state that returns a value
+    std.sys.Stdio.write_out("sum 1..=100 = ${sum_to(100)}\n")?
+}

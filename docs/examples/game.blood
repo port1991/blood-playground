@@ -1,0 +1,72 @@
+namespace playground
+
+// A tiny text game: a hero walks across a 20x6 map, picks up coins and
+// reaches the exit. The moves are a fixed script so it runs without input.
+
+pub const W: u64 = 20
+pub const H: u64 = 6
+
+pub struct Game {
+    hero_x: u64,
+    hero_y: u64,
+    coins: Vec<(u64, u64)>,
+    score: u64,
+    steps: u64,
+}
+
+pub fn Game.coin_at(g: Game, x: u64, y: u64) -> bool {
+    for c in g.coins {
+        if c.0 == x && c.1 == y { return true }
+    }
+    false
+}
+
+pub fn Game.draw(g: Game) -> str {
+    let out = ""
+    for y in 0..H {
+        for x in 0..W {
+            if x == g.hero_x && y == g.hero_y {
+                out.push("@")
+            } else if x == W - 1 && y == H - 1 {
+                out.push("E")
+            } else if g.coin_at(x, y) {
+                out.push("*")
+            } else if y == 0 || y == H - 1 || x == 0 || x == W - 1 {
+                out.push("#")
+            } else {
+                out.push(".")
+            }
+        }
+        out.push("\n")
+    }
+    out
+}
+
+pub fn Game.step(mut g: Game, dx: i64, dy: i64) {
+    let nx = (g.hero_x.to_i64() + dx).to_u64()
+    let ny = (g.hero_y.to_i64() + dy).to_u64()
+    if nx == 0 || nx >= W - 1 || ny == 0 || ny >= H - 1 {
+        if !(nx == W - 1 && ny == H - 1) { return }
+    }
+    g.hero_x = nx
+    g.hero_y = ny
+    g.steps += 1
+    let before = g.coins.len()
+    g.coins.retain { c => !(c.0 == nx && c.1 == ny) }
+    if g.coins.len() < before { g.score += 10 }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let g = Game {
+        hero_x: 1,
+        hero_y: 1,
+        coins: [(4, 1), (4, 3), (12, 3), (18, 4)],
+        score: 0,
+        steps: 0,
+    }
+    std.sys.Stdio.write_out("Start:\n${g.draw()}")?
+    let moves: [(i64, i64); 8] = [(1, 0), (1, 0), (1, 0), (0, 1), (0, 1), (1, 0), (1, 0), (1, 0)]
+    for m in moves { g.step(m.0, m.1) }
+    std.sys.Stdio.write_out("After ${g.steps} steps:\n${g.draw()}")?
+    std.sys.Stdio.write_out("score: ${g.score}, coins left: ${g.coins.len()}\n")?
+}

@@ -1,0 +1,28 @@
+namespace playground
+
+@derive(Copy)
+pub struct Point { x: i64, y: i64 }
+
+pub struct Rect { origin: Point, width: i64, height: i64 }
+
+pub fn Point.moved(p: Point, dx: i64, dy: i64) -> Point {
+    Point { x: p.x + dx, y: p.y + dy }
+}
+
+pub fn Rect.area(r: Rect) -> i64 {
+    r.width * r.height
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let p = Point { x: 2, y: 3 }
+    let q = p.moved(5, -1)
+    std.sys.Stdio.write_out("p = (${p.x}, ${p.y})\n")?
+    std.sys.Stdio.write_out("q = (${q.x}, ${q.y})\n")?
+
+    let r = Rect { origin: p, width: 4, height: 6 }
+    std.sys.Stdio.write_out("rect area = ${r.area()}\n")?
+
+    // Struct update syntax: copy the rest from p
+    let s = Point { y: 10, ..p }
+    std.sys.Stdio.write_out("s = (${s.x}, ${s.y})\n")?
+}

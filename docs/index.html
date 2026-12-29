@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blood Playground — try Blood in your browser</title>
+  <meta name="description" content="Community-made playground for the Blood programming language: editor with Blood highlighting, verified examples, and shareable links.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='7' fill='%23b3122b'/></svg>">
+  <link rel="stylesheet" href="vendor/codemirror/codemirror.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="drop" aria-hidden="true"></span>
+      <h1>Blood Playground</h1>
+      <span class="badge">community-made</span>
+    </div>
+    <nav class="actions" aria-label="Playground actions">
+      <label class="lbl" for="examples">Example</label>
+      <select id="examples" title="Load an example"></select>
+      <button id="run" class="primary" title="Run (Ctrl/Cmd + Enter)">&#9654; Run</button>
+      <button id="share" title="Copy a link that contains this code">Share link</button>
+      <button id="copy" title="Copy the code">Copy code</button>
+      <button id="download" title="Download main.blood">Download .blood</button>
+      <button id="backendBtn" title="Optional self-hosted compile backend">Backend</button>
+    </nav>
+  </header>
+
+  <div id="backendPanel" class="panel hidden">
+    <label for="backendUrl"><strong>Optional compile backend URL</strong></label>
+    <p class="muted">The Blood compiler is a native program, so edited code can only be compiled by a backend you run yourself. Leave this empty to use the page without one. See <a href="https://github.com/port1991/blood-playground#self-hosting-the-compile-backend">how to self-host</a>.</p>
+    <div class="row">
+      <input id="backendUrl" type="url" placeholder="http://localhost:8787" spellcheck="false">
+      <button id="backendSave">Save</button>
+      <button id="backendClear">Clear</button>
+      <span id="backendState" class="muted"></span>
+    </div>
+  </div>
+
+  <main class="split">
+    <section class="pane editor-pane" aria-label="Code editor">
+      <div class="pane-head"><span id="fileLabel">main.blood</span><span id="exampleNote" class="muted"></span></div>
+      <textarea id="code" spellcheck="false"></textarea>
+    </section>
+    <section class="pane output-pane" aria-label="Output">
+      <div class="pane-head"><span>Output</span><span id="status" class="muted"></span></div>
+      <div id="notice" class="notice hidden"></div>
+      <pre id="output" aria-live="polite"></pre>
+    </section>
+  </main>
+
+  <section class="gallery" aria-label="Examples gallery">
+    <h2>Examples gallery</h2>
+    <p class="muted">Every example below was compiled with the official Blood 0.0.26 compiler to WebAssembly (<code>wasm32-wasip1</code>) and run. Pick one to load it.</p>
+    <div id="cards" class="cards"></div>
+  </section>
+
+  <footer>
+    <p>Community-made by MadScientist (Zatoshi.dev). Not affiliated with, endorsed by, or supported by Anomaly, the makers of <a href="https://github.com/anomalyco/blood">Blood</a>. Pinned to Blood 0.0.26.</p>
+    <p><a href="https://github.com/port1991/blood-playground">Source on GitHub</a> · MIT License · Editor: CodeMirror 5 (MIT)</p>
+  </footer>
+
+  <script src="vendor/codemirror/codemirror.js"></script>
+  <script src="blood-mode.js"></script>
+  <script src="wasi-host.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

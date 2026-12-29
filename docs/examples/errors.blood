@@ -1,0 +1,22 @@
+namespace playground
+
+@derive(Copy, Show)
+pub struct DivByZero { }
+
+pub fn divide(a: i64, b: i64) -> i64 fails { DivByZero } {
+    if b == 0 { fail DivByZero { } }
+    a / b
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    // ? passes the result through, catch handles the failure
+    let ok = try { divide(10, 2)? } catch { DivByZero { } => -1 }
+    std.sys.Stdio.write_out("10 / 2 = $ok\n")?
+
+    let bad = try { divide(10, 0)? } catch { DivByZero { } => -1 }
+    std.sys.Stdio.write_out("10 / 0 handled as $bad\n")?
+
+    // ?? gives a default instead
+    let d = divide(9, 0) ?? 0
+    std.sys.Stdio.write_out("9 / 0 ?? 0 = $d\n")?
+}

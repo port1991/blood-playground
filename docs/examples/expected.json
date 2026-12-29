@@ -1,0 +1,47 @@
+{
+  "hello": {
+    "stdout": "Hello, Blood!\nTry Blood in your browser.\n",
+    "stderr": "",
+    "exitCode": 0
+  },
+  "fizzbuzz": {
+    "stdout": "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz\n16\n17\nFizz\n19\nBuzz\n",
+    "stderr": "",
+    "exitCode": 0
+  },
+  "loops": {
+    "stdout": "1 squared is 1\n2 squared is 4\n3 squared is 9\n4 squared is 16\n5 squared is 25\ncountdown 3\ncountdown 2\ncountdown 1\nliftoff!\nsum 1..=100 = 5050\n",
+    "stderr": "",
+    "exitCode": 0
+  },
+  "structs": {
+    "stdout": "p = (2, 3)\nq = (7, 2)\nrect area = 24\ns = (2, 10)\n",
+    "stderr": "",
+    "exitCode": 0
+  },
+  "enums": {
+    "stdout": "circle area = 12.56636\nrectangle area = 12.0\ntriangle area = 6.0\n",
+    "stderr": "",
+    "exitCode": 0
+  },
+  "vectors": {
+    "stdout": "count: 6\ntotal: 215\nsorted: 3, 7, 19, 42, 56, 88\nbest: 88\n20 or more: 3\n",
+    "stderr": "",
+    "exitCode": 0
+  },
+  "option": {
+    "stdout": "mango: found at index 1\nkiwi: not found\nkiwi index or default: 99\n",
+    "stderr": "",
+    "exitCode": 0
+  },
+  "errors": {
+    "stdout": "10 / 2 = 5\n10 / 0 handled as -1\n9 / 0 ?? 0 = 0\n",
+    "stderr": "",
+    "exitCode": 0
+  },
+  "game": {
+    "stdout": "Start:\n####################\n#@..*..............#\n#..................#\n#...*.......*......#\n#.................*#\n###################E\nAfter 8 steps:\n####################\n#..................#\n#..................#\n#......@....*......#\n#.................*#\n###################E\nscore: 20, coins left: 2\n",
+    "stderr": "",
+    "exitCode": 0
+  }
+}

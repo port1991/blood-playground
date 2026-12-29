@@ -1,0 +1,35 @@
+namespace playground
+
+@derive(Copy)
+pub enum Shape {
+    Circle { r: f64 },
+    Rect { w: f64, h: f64 },
+    Triangle { base: f64, height: f64 },
+}
+
+pub fn area(s: Shape) -> f64 {
+    match s {
+        .Circle(r) => 3.14159 * r * r,
+        .Rect { w, h } => w * h,
+        .Triangle { base, height } => base * height / 2.0,
+    }
+}
+
+pub fn name(s: Shape) -> str {
+    match s {
+        .Circle(_) => "circle",
+        .Rect { .. } => "rectangle",
+        .Triangle { .. } => "triangle",
+    }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let shapes: [Shape; 3] = [
+        .Circle { r: 2.0 },
+        .Rect { w: 3.0, h: 4.0 },
+        .Triangle { base: 6.0, height: 2.0 },
+    ]
+    for s in shapes {
+        std.sys.Stdio.write_out("${name(s)} area = ${area(s)}\n")?
+    }
+}

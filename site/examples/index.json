@@ -1,0 +1,51 @@
+{
+  "compiler": "0.0.26",
+  "target": "wasm32-wasip1",
+  "examples": [
+    {
+      "id": "hello",
+      "title": "Hello, world",
+      "description": "Print text and call a function."
+    },
+    {
+      "id": "fizzbuzz",
+      "title": "FizzBuzz",
+      "description": "A for loop over a range with if / else if."
+    },
+    {
+      "id": "loops",
+      "title": "Loops",
+      "description": "for, while, and a loop with state that returns a value."
+    },
+    {
+      "id": "structs",
+      "title": "Structs",
+      "description": "Structs, methods, and struct update syntax."
+    },
+    {
+      "id": "enums",
+      "title": "Enums and match",
+      "description": "An enum with data and exhaustive matching."
+    },
+    {
+      "id": "vectors",
+      "title": "Vectors",
+      "description": "Vec, sorting, filtering and defaults with ??."
+    },
+    {
+      "id": "option",
+      "title": "Option",
+      "description": "Option, match, and finding an item in a list."
+    },
+    {
+      "id": "errors",
+      "title": "Errors: fails, try, catch",
+      "description": "Functions that can fail, handled with catch and ??."
+    },
+    {
+      "id": "game",
+      "title": "Tiny text game",
+      "description": "A hero walks a map, collects coins and draws the board as text."
+    }
+  ]
+}

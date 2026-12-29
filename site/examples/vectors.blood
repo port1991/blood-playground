@@ -1,0 +1,24 @@
+namespace playground
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let scores: Vec<u64> = [42, 7, 19, 88, 3, 56]
+    std.sys.Stdio.write_out("count: ${scores.len()}\n")?
+
+    let total = 0
+    for s in scores { total += s }
+    std.sys.Stdio.write_out("total: $total\n")?
+
+    scores.sort()
+    let line = ""
+    for s in scores {
+        if !line.is_empty() { line.push(", ") }
+        line.push("$s")
+    }
+    std.sys.Stdio.write_out("sorted: $line\n")?
+
+    let best = scores.get_cloned(scores.len() - 1) ?? 0
+    std.sys.Stdio.write_out("best: $best\n")?
+
+    let big = scores.filter { s => s >= 20 }
+    std.sys.Stdio.write_out("20 or more: ${big.len()}\n")?
+}
